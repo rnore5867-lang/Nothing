@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Little World for Saranya ❤️</title>
+  <meta name="description" content="A personal, romantic little world made for Saranya." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Ambient dreamy background -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <canvas id="ambient-canvas" class="ambient-canvas" aria-hidden="true"></canvas>
+  <canvas id="celebration-canvas" class="celebration-canvas" aria-hidden="true"></canvas>
+
+  <!-- Animated Fantasy Background Characters (strictly decorative, behind content) -->
+  <div class="fantasy-stage" aria-hidden="true">
+    <!-- Dancing Kitten 1: Pink Bow -->
+    <div class="cat-dancer cat-dancer-1">
+      <svg viewBox="0 0 140 150" class="cat-svg" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Tail -->
+        <path class="cat-tail" d="M34 114 C14 108, 12 82, 26 78 C36 75, 40 90, 38 106" stroke="#F7D9C4" stroke-width="11" stroke-linecap="round"/>
+        <!-- Body -->
+        <ellipse cx="70" cy="112" rx="30" ry="26" fill="#FFF3EB" stroke="#E9A0BA" stroke-width="2.5"/>
+        <!-- Cute pink hoodie/belly -->
+        <path d="M46 105 Q70 98 94 105 Q96 132 70 135 Q44 132 46 105 Z" fill="#F9B8D0"/>
+        <!-- Paws -->
+        <ellipse class="cat-paw-l" cx="38" cy="96" rx="10" ry="8" fill="#FFF3EB" stroke="#E9A0BA" stroke-width="2"/>
+        <ellipse class="cat-paw-r" cx="102" cy="88" rx="10" ry="8" fill="#FFF3EB" stroke="#E9A0BA" stroke-width="2"/>
+        <ellipse cx="56" cy="137" rx="9" ry="6" fill="#FFF3EB" stroke="#E9A0BA" stroke-width="2"/>
+        <ellipse cx="84" cy="137" rx="9" ry="6" fill="#FFF3EB" stroke="#E9A0BA" stroke-width="2"/>
+        <!-- Head -->
+        <ellipse cx="70" cy="64" rx="36" ry="30" fill="#FFF3EB" stroke="#E9A0BA" stroke-width="2.5"/>
+        <!-- Ears -->
+        <path d="M40 44 L34 16 L58 34 Z" fill="#FFF3EB" stroke="#E9A0BA" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M42 40 L38 22 L53 34 Z" fill="#F7B2CC"/>
+        <path d="M100 44 L106 16 L82 34 Z" fill="#FFF3EB" stroke="#E9A0BA" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M98 40 L102 22 L87 34 Z" fill="#F7B2CC"/>
+        <!-- Pink Bow Accessory -->
+        <g transform="translate(88, 28) rotate(14)">
+          <path d="M0 0 L-12 -7 L-10 7 Z" fill="#C94F79"/>
+          <path d="M0 0 L12 -7 L10 7 Z" fill="#C94F79"/>
+          <circle cx="0" cy="0" r="4" fill="#8E3158"/>
+        </g>
+        <!-- Face -->
+        <path d="M51 62 Q56 56 61 62" stroke="#382333" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M79 62 Q84 56 89 62" stroke="#382333" stroke-width="2.6" stroke-linecap="round"/>
+        <ellipse cx="47" cy="69" rx="5.5" ry="3.2" fill="#F49CB8" opacity="0.75"/>
+        <ellipse cx="93" cy="69" rx="5.5" ry="3.2" fill="#F49CB8" opacity="0.75"/>
+        <path d="M67 67 Q70 70 73 67" stroke="#382333" stroke-width="2" stroke-linecap="round"/>
+        <path d="M65 71 Q70 76 75 71" stroke="#C94F79" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <!-- Dancing Kitten 2: Tiny Heart Accessory -->
+    <div class="cat-dancer cat-dancer-2">
+      <svg viewBox="0 0 140 150" class="cat-svg" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Tail -->
+        <path class="cat-tail" d="M106 114 C126 108, 128 82, 114 78 C104 75, 100 90, 102 106" stroke="#F7D9C4" stroke-width="11" stroke-linecap="round"/>
+        <!-- Body -->
+        <ellipse cx="70" cy="112" rx="30" ry="26" fill="#FFF3EB" stroke="#B695E0" stroke-width="2.5"/>
+        <!-- Cute plum/lavender sweater -->
+        <path d="M46 105 Q70 98 94 105 Q96 132 70 135 Q44 132 46 105 Z" fill="#6F4268"/>
+        <!-- Tiny Heart Accessory -->
+        <path d="M70 123 C70 123 60 116 60 110 C60 107 63 105 66 105 C68 105 70 107 70 108 C70 107 72 105 74 105 C77 105 80 107 80 110 C80 116 70 123 70 123 Z" fill="#E96B96"/>
+        <!-- Paws -->
+        <ellipse class="cat-paw-l" cx="38" cy="88" rx="10" ry="8" fill="#FFF3EB" stroke="#B695E0" stroke-width="2"/>
+        <ellipse class="cat-paw-r" cx="102" cy="96" rx="10" ry="8" fill="#FFF3EB" stroke="#B695E0" stroke-width="2"/>
+        <ellipse cx="56" cy="137" rx="9" ry="6" fill="#FFF3EB" stroke="#B695E0" stroke-width="2"/>
+        <ellipse cx="84" cy="137" rx="9" ry="6" fill="#FFF3EB" stroke="#B695E0" stroke-width="2"/>
+        <!-- Head -->
+        <ellipse cx="70" cy="64" rx="36" ry="30" fill="#FFF3EB" stroke="#B695E0" stroke-width="2.5"/>
+        <!-- Ears -->
+        <path d="M40 44 L34 16 L58 34 Z" fill="#FFF3EB" stroke="#B695E0" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M42 40 L38 22 L53 34 Z" fill="#E8C6F7"/>
+        <path d="M100 44 L106 16 L82 34 Z" fill="#FFF3EB" stroke="#B695E0" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M98 40 L102 22 L87 34 Z" fill="#E8C6F7"/>
+        <!-- Face -->
+        <path d="M51 62 Q56 56 61 62" stroke="#382333" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M79 62 Q84 56 89 62" stroke="#382333" stroke-width="2.6" stroke-linecap="round"/>
+        <ellipse cx="47" cy="69" rx="5.5" ry="3.2" fill="#F49CB8" opacity="0.75"/>
+        <ellipse cx="93" cy="69" rx="5.5" ry="3.2" fill="#F49CB8" opacity="0.75"/>
+        <path d="M67 67 Q70 70 73 67" stroke="#382333" stroke-width="2" stroke-linecap="round"/>
+        <path d="M65 71 Q70 76 75 71" stroke="#C94F79" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <!-- Playful Romantic Chase: Chibi Girl & Boy -->
+    <div class="romantic-chase">
+      <div class="chase-track">
+        <!-- Trailing tiny hearts -->
+        <span class="chase-heart ch-a">♥</span>
+        <span class="chase-heart ch-b">♡</span>
+        <span class="chase-heart ch-c">♥</span>
+
+        <!-- Cute Chibi Boy (chasing cheerfully behind) -->
+        <div class="chase-runner chase-boy">
+          <svg viewBox="0 0 90 110" class="runner-svg" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Back Leg & Arm -->
+            <rect class="limb-leg-b" x="34" y="76" width="8" height="22" rx="4" fill="#6F4268"/>
+            <rect class="limb-arm-b" x="22" y="54" width="7" height="18" rx="3.5" fill="#FFE6DC"/>
+            <!-- Torso (soft lavender-cream sweater) -->
+            <rect x="28" y="48" width="28" height="32" rx="12" fill="#D9C5FB"/>
+            <!-- Front Leg & Arm -->
+            <rect class="limb-leg-f" x="44" y="76" width="8" height="22" rx="4" fill="#8E3158"/>
+            <rect class="limb-arm-f" x="53" y="52" width="7" height="18" rx="3.5" fill="#FFE6DC"/>
+            <!-- Head -->
+            <circle cx="42" cy="30" r="20" fill="#FFE6DC"/>
+            <path d="M22 28 C22 10, 62 10, 62 28 C58 19, 48 17, 42 19 C34 17, 26 21, 22 28 Z" fill="#4A2E3B"/>
+            <!-- Cheerful Expression -->
+            <path d="M34 31 Q37 28 40 31" stroke="#382333" stroke-width="2" stroke-linecap="round"/>
+            <path d="M46 31 Q49 28 52 31" stroke="#382333" stroke-width="2" stroke-linecap="round"/>
+            <ellipse cx="32" cy="36" rx="3.2" ry="1.8" fill="#F294B2" opacity="0.75"/>
+            <ellipse cx="52" cy="36" rx="3.2" ry="1.8" fill="#F294B2" opacity="0.75"/>
+            <path d="M39 38 Q43 42 47 38" stroke="#C94F79" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <!-- Cute Chibi Girl (running ahead, occasionally turning to smile) -->
+        <div class="chase-runner chase-girl">
+          <svg viewBox="0 0 90 110" class="runner-svg" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Back Leg & Arm -->
+            <rect class="limb-leg-b" x="34" y="76" width="8" height="22" rx="4" fill="#FFE6DC"/>
+            <rect class="limb-arm-b" x="22" y="54" width="7" height="18" rx="3.5" fill="#FFE6DC"/>
+            <!-- Pastel Pink Dress -->
+            <path d="M28 52 Q42 47 56 52 L62 80 Q42 84 22 80 Z" fill="#F9B8D0"/>
+            <!-- Front Leg & Arm -->
+            <rect class="limb-leg-f" x="44" y="76" width="8" height="22" rx="4" fill="#FFE6DC"/>
+            <rect class="limb-arm-f" x="53" y="52" width="7" height="18" rx="3.5" fill="#FFE6DC"/>
+            <!-- Head & Hair -->
+            <path d="M20 34 C20 12, 64 12, 64 36 L66 64 L57 60 L55 34 C49 24, 35 24, 29 34 L27 60 L18 64 Z" fill="#5A3347"/>
+            <circle cx="42" cy="32" r="19" fill="#FFE6DC"/>
+            <path d="M23 30 C23 14, 61 14, 61 30 C54 21, 30 21, 23 30 Z" fill="#5A3347"/>
+            <!-- Tiny Pink Hair Bow -->
+            <circle cx="56" cy="20" r="4" fill="#C94F79"/>
+            <!-- Happy Playful Smile -->
+            <path d="M34 33 Q37 30 40 33" stroke="#382333" stroke-width="2" stroke-linecap="round"/>
+            <path d="M46 33 Q49 30 52 33" stroke="#382333" stroke-width="2" stroke-linecap="round"/>
+            <ellipse cx="32" cy="38" rx="3.4" ry="2" fill="#F294B2" opacity="0.8"/>
+            <ellipse cx="52" cy="38" rx="3.4" ry="2" fill="#F294B2" opacity="0.8"/>
+            <path d="M39 40 Q43 44 47 40" stroke="#C94F79" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Single Shared Audio Element (never restarts across screens) -->
+  <audio id="bg-music" src="assets/music/your-song.mp3" preload="auto"></audio>
+
+  <!-- Consistent Top-Left Back Button (hidden on password screen) -->
+  <button
+    id="global-back-btn"
+    type="button"
+    class="global-back-btn hidden"
+    aria-label="Go back to previous section"
+  >
+    <span aria-hidden="true">←</span>
+    <span>Back</span>
+  </button>
+
+  <!-- Persistent Mini Music Bar (shown on Screens 3–6) -->
+  <aside id="mini-player" class="mini-player hidden" aria-label="Persistent music controls">
+    <button
+      id="mini-play-btn"
+      type="button"
+      class="mini-icon-btn"
+      aria-label="Play or pause music"
+      title="Play / Pause"
+    >
+      <span class="music-bars" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </span>
+      <span id="mini-play-icon">⏸</span>
+    </button>
+    <div class="mini-info">
+      <span class="mini-title">Our Song</span>
+      <span id="mini-time" class="mini-time">0:00 / --:--</span>
+    </div>
+    <button
+      id="mini-mute-btn"
+      type="button"
+      class="mini-icon-btn mini-mute-btn"
+      aria-label="Mute or unmute music"
+      title="Mute / Unmute"
+    >
+      🔊
+    </button>
+    <input
+      id="mini-volume"
+      type="range"
+      min="0"
+      max="1"
+      step="0.02"
+      value="0.7"
+      aria-label="Music volume"
+    />
+  </aside>
+  <div id="music-toast" class="music-toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Screen Progress Dots (Screens 2–6) -->
+  <nav id="story-nav" class="story-nav hidden" aria-label="Story progress">
+    <span class="nav-dot active" data-screen="screen-song" title="The Song"></span>
+    <span class="nav-line"></span>
+    <span class="nav-dot" data-screen="screen-message" title="A Message"></span>
+    <span class="nav-line"></span>
+    <span class="nav-dot" data-screen="screen-feelings" title="Unexpressed Feelings"></span>
+    <span class="nav-line"></span>
+    <span class="nav-dot" data-screen="screen-intro" title="About Me"></span>
+    <span class="nav-line"></span>
+    <span class="nav-dot" data-screen="screen-confession" title="The Confession"></span>
+  </nav>
+
+  <main class="app-shell">
+    <!-- =========================================================
+         SCREEN 1: PASSWORD PROTECTION
+    ========================================================== -->
+    <section id="screen-lock" class="screen active" aria-labelledby="lock-heading">
+      <div class="glass-card lock-card">
+        <div class="heart-emblem" aria-hidden="true">
+          <span>❤️</span>
+        </div>
+        <h1 id="lock-heading" class="hero-title">
+          Hey, Someone Has Something Special For You ❤️
+        </h1>
+        <p class="subtitle">But first, a little secret...</p>
+
+        <form id="password-form" class="password-form" novalidate>
+          <div class="input-group">
+            <label for="password-input" class="sr-only">Magic word</label>
+            <input
+              id="password-input"
+              type="password"
+              class="text-input"
+              placeholder="Enter the magic word..."
+              autocomplete="off"
+              required
+            />
+            <button
+              id="toggle-password-btn"
+              type="button"
+              class="eye-btn"
+              aria-label="Show password"
+              title="Show or hide password"
+            >
+              👁️
+            </button>
+          </div>
+          <p id="password-error" class="form-error hidden" role="alert"></p>
+          <button type="submit" class="btn btn-primary btn-glow">
+            Unlock With Love 💗
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCREEN 2: THE SONG
+    ========================================================== -->
+    <section id="screen-song" class="screen" aria-labelledby="song-heading">
+      <div class="glass-card song-card">
+        <p class="eyebrow">First, Press Play On This Moment</p>
+        <h2 id="song-heading" class="section-title">A Song For You 🎵</h2>
+        <p class="subtitle">
+          Let this melody play softly in the background while you read what I've been wanting
+          to tell you.
+        </p>
+
+        <div class="player-showcase">
+          <div id="visualizer" class="visualizer" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+
+          <div class="song-meta">
+            <p class="song-title">Our Special Song</p>
+            <p id="song-status-label" class="song-status">Ready to play</p>
+          </div>
+
+          <div class="progress-wrap">
+            <span id="song-current-time" class="time-text">0:00</span>
+            <input
+              id="song-progress"
+              type="range"
+              min="0"
+              max="100"
+              value="0"
+              step="0.1"
+              aria-label="Song progress"
+            />
+            <span id="song-duration" class="time-text">--:--</span>
+          </div>
+
+          <div class="player-controls-row">
+            <button
+              id="main-play-btn"
+              type="button"
+              class="btn btn-primary btn-glow play-circle-btn"
+              aria-label="Play or pause song"
+            >
+              ▶ Play Song
+            </button>
+            <div class="volume-control">
+              <button
+                id="main-mute-btn"
+                type="button"
+                class="mini-icon-btn mini-mute-btn"
+                aria-label="Mute or unmute"
+              >
+                🔊
+              </button>
+              <input
+                id="main-volume"
+                type="range"
+                min="0"
+                max="1"
+                step="0.02"
+                value="0.7"
+                aria-label="Volume"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="card-actions single">
+          <button
+            type="button"
+            class="btn btn-primary btn-glow next-screen-btn"
+            data-target="screen-message"
+          >
+            Continue to Your Surprise 💌
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCREEN 3: A MESSAGE FOR SARANYA
+    ========================================================== -->
+    <section id="screen-message" class="screen" aria-labelledby="message-heading">
+      <div class="glass-card message-card">
+        <p class="eyebrow">Just For You</p>
+        <h2 id="message-heading" class="section-title">A Message For Saranya 💗</h2>
+
+        <div class="message-layout">
+          <div class="photo-frame-wrap">
+            <span class="float-heart fh-1" aria-hidden="true">💗</span>
+            <span class="float-heart fh-2" aria-hidden="true">💖</span>
+            <span class="float-heart fh-3" aria-hidden="true">💕</span>
+            <div class="photo-glow-border">
+              <img
+                src="assets/photos/saranya-final.jpg"
+                alt="Saranya"
+                class="scrapbook-photo"
+              />
+            </div>
+          </div>
+
+          <div class="message-prose">
+            <p class="lead-greeting">Hey Saranya 🙂‍↔️</p>
+            <p>I honestly don't know why you haven't accepted my feelings yet.</p>
+            <p>But there's something I want to tell you.</p>
+            <p class="highlight-line">I like you.</p>
+            <p>I remember asking you whether you had a boyfriend, and you said no.</p>
+            <p>And somehow, after that conversation, I started developing feelings for you.</p>
+            <p>
+              I don't know exactly when it happened, but somewhere along the way, you became
+              someone really special to me.
+            </p>
+          </div>
+        </div>
+
+        <div class="card-actions">
+          <button
+            type="button"
+            class="btn btn-ghost next-screen-btn"
+            data-target="screen-song"
+          >
+            ← Back
+          </button>
+          <button
+            type="button"
+            class="btn btn-primary btn-glow next-screen-btn"
+            data-target="screen-feelings"
+          >
+            There's something more I want to tell you... 💌
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCREEN 4: MY UNEXPRESSED FEELINGS
+    ========================================================== -->
+    <section id="screen-feelings" class="screen" aria-labelledby="feelings-heading">
+      <div class="glass-card feelings-card">
+        <p class="eyebrow">From My Heart</p>
+        <h2 id="feelings-heading" class="section-title">
+          Things I've Been Keeping In My Heart...
+        </h2>
+
+        <div class="letter-paper">
+          <p class="letter-salutation">Look Saranya,</p>
+          <p>I genuinely don't know whether this is what falling in love feels like.</p>
+          <p>
+            I'm usually quite good at academics, but lately, I don't know why I've become so
+            restless and playful. I find myself smiling for no particular reason.
+          </p>
+          <p>
+            I'm from Odisha, and you're from Bengal. We haven't even met each other in person
+            yet, but somehow, I feel a connection with you.
+          </p>
+          <p>
+            I know that distance exists, and I know we still have so much to discover about
+            each other.
+          </p>
+          <p>
+            But one thing I can promise is that I'll always try my best to make you smile,
+            respect you, support your dreams, and make you feel special.
+          </p>
+          <p>
+            And hey, I did mention that I know a little bit about cooking! So maybe someday,
+            we can cook something together.
+          </p>
+          <p>I'll probably make the tea perfectly, though. 😂❤️</p>
+          <p>I don't promise to be perfect, but I promise to be genuine.</p>
+          <p class="letter-closing">
+            I just want to create beautiful memories with you, one little moment at a time.
+          </p>
+        </div>
+
+        <div class="card-actions">
+          <button
+            type="button"
+            class="btn btn-ghost next-screen-btn"
+            data-target="screen-message"
+          >
+            ← Back
+          </button>
+          <button
+            type="button"
+            class="btn btn-primary btn-glow next-screen-btn"
+            data-target="screen-intro"
+          >
+            A Little More About Me? ❤️
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCREEN 5: MY LITTLE INTRODUCTION
+    ========================================================== -->
+    <section id="screen-intro" class="screen" aria-labelledby="intro-heading">
+      <div class="glass-card intro-card">
+        <p class="eyebrow">Getting To Know Me</p>
+        <h2 id="intro-heading" class="section-title">Things You Should Know About Me!</h2>
+
+        <div class="intro-grid">
+          <article class="intro-item">
+            <span class="intro-icon" aria-hidden="true">🎤</span>
+            <h3>MUSIC</h3>
+            <p>
+              I love singing songs whenever I get some free time. Sometimes, music is the best
+              way to express what words cannot.
+            </p>
+          </article>
+
+          <article class="intro-item">
+            <span class="intro-icon" aria-hidden="true">☕</span>
+            <h3>COOKING</h3>
+            <p>
+              I'm not a professional chef, but I can cook reasonably well. And my tea? That's
+              definitely my speciality! One day, let's cook something together.
+            </p>
+          </article>
+
+          <article class="intro-item">
+            <span class="intro-icon" aria-hidden="true">🌍</span>
+            <h3>TRAVELLING</h3>
+            <p>
+              I love exploring new places, going on little adventures, and discovering
+              beautiful things.
+            </p>
+          </article>
+
+          <article class="intro-item">
+            <span class="intro-icon" aria-hidden="true">🥰</span>
+            <h3>MY NATURE</h3>
+            <p>
+              I'm someone who genuinely enjoys helping others. I might occasionally annoy you a
+              little, but if you tell me something bothers you, I'll always try to understand
+              and respect that.
+            </p>
+          </article>
+
+          <article class="intro-item intro-item-wide">
+            <span class="intro-icon" aria-hidden="true">❤️</span>
+            <h3>WHEN SOMEONE IS SPECIAL</h3>
+            <p>
+              When someone becomes important to me, I care about them a lot.<br />
+              And if my favourite person is ever feeling low, I'll do my best to bring back that
+              beautiful smile.<br />
+              Your happiness will always matter to me.
+            </p>
+          </article>
+        </div>
+
+        <p class="intro-outro">Okay, enough about me. There's one final thing...</p>
+
+        <div class="card-actions">
+          <button
+            type="button"
+            class="btn btn-ghost next-screen-btn"
+            data-target="screen-feelings"
+          >
+            ← Back
+          </button>
+          <button
+            type="button"
+            class="btn btn-primary btn-glow next-screen-btn"
+            data-target="screen-confession"
+          >
+            Open My Heart ❤️
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCREEN 6: THE BIG CONFESSION
+    ========================================================== -->
+    <section id="screen-confession" class="screen" aria-labelledby="confession-heading">
+      <div class="glass-card confession-card">
+        <p class="eyebrow">With All My Heart</p>
+
+        <!-- Heart-shaped photograph frame -->
+        <div class="heart-photo-stage">
+          <div class="heart-photo-glow" aria-hidden="true"></div>
+          <svg class="heart-clip-svg" width="0" height="0" aria-hidden="true">
+            <defs>
+              <clipPath id="saranya-heart-clip" clipPathUnits="objectBoundingBox">
+                <path d="M0.5,0.92 C0.2,0.74 0.02,0.52 0.02,0.31 C0.02,0.14 0.15,0.03 0.30,0.03 C0.39,0.03 0.47,0.08 0.5,0.15 C0.53,0.08 0.61,0.03 0.70,0.03 C0.85,0.03 0.98,0.14 0.98,0.31 C0.98,0.52 0.80,0.74 0.5,0.92 Z" />
+              </clipPath>
+            </defs>
+          </svg>
+          <div class="heart-frame-box">
+            <img
+              src="assets/photos/saranya-final.jpg"
+              alt="Saranya"
+              class="heart-framed-photo"
+            />
+          </div>
+        </div>
+
+        <h2 id="confession-heading" class="confession-lead">
+          Saranya, There's Something I Want To Ask You...
+        </h2>
+
+        <p class="confession-declaration">I LOVE YOU, SARANYA. ❤️</p>
+
+        <p class="confession-body">
+          I don't know what the future holds, but I'd really love to discover it with you.<br />
+          Would you give me a chance to make some beautiful memories together?
+        </p>
+
+        <!-- Cute pleading character (appears on NOT YET hover/interaction) -->
+        <div id="plead-box" class="plead-box hidden" aria-live="polite">
+          <div class="plead-character" aria-hidden="true">
+            <span class="plead-face">🥺</span>
+            <span class="plead-hands">🙏</span>
+          </div>
+          <p class="plead-text">
+            Pleaseeeee! 🥺❤️<br />
+            At least give this poor heart a little consideration!
+          </p>
+        </div>
+
+        <div id="decision-playground" class="decision-playground">
+          <button id="yes-btn" type="button" class="btn btn-yes btn-glow">
+            YES! ❤️
+          </button>
+          <button id="not-yet-btn" type="button" class="btn btn-not-yet">
+            NOT YET 🙈
+          </button>
+        </div>
+
+        <!-- Gentle Decline State -->
+        <div id="gentle-decline-card" class="gentle-decline-card hidden" role="status">
+          <p>
+            That's okay, Saranya. ❤️<br />
+            Thank you for hearing me out. Your feelings matter, and I'll always respect your
+            decision.
+          </p>
+        </div>
+
+        <!-- Keepsake Banner after YES modal closes -->
+        <div id="accepted-keepsake" class="accepted-keepsake hidden" role="status">
+          <p>
+            ✨ Our little story starts here, Saranya! Can't wait for our first date. ❤️
+          </p>
+        </div>
+
+        <div class="card-actions single">
+          <button
+            type="button"
+            class="btn btn-ghost next-screen-btn"
+            data-target="screen-intro"
+          >
+            ← Back
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- YES Celebration Modal -->
+  <div
+    id="yes-modal"
+    class="modal-backdrop hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="yes-modal-title"
+  >
+    <div class="glass-card modal-card">
+      <h2 id="yes-modal-title" class="modal-title">WAIT... DID YOU JUST SAY YES?! 😭❤️</h2>
+      <p class="modal-body">
+        You just made someone's entire day!<br />
+        I don't know how to explain how happy I am right now.<br />
+        So...<br />
+        <strong>LET'S GO ON A DATE! 🥹❤️</strong><br />
+        Whenever you're comfortable. You choose the place, and I'll bring my best smile!
+      </p>
+      <p class="modal-final-line">
+        And Saranya, I hope we get to create countless beautiful memories together. ❤️
+      </p>
+      <div class="modal-actions">
+        <button id="story-starts-btn" type="button" class="btn btn-primary btn-glow">
+          OUR LITTLE STORY STARTS HERE ✨
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Relationship Proposal Modal -->
+  <div
+    id="relationship-modal"
+    class="modal-backdrop relationship-backdrop hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="rel-main-heading"
+  >
+    <div class="relationship-card">
+      <span class="rel-float-heart rh-1" aria-hidden="true">♡</span>
+      <span class="rel-float-heart rh-2" aria-hidden="true">♥</span>
+      <span class="rel-float-heart rh-3" aria-hidden="true">♡</span>
+
+      <div id="relationship-question-view">
+        <p class="rel-eyebrow">ONE LITTLE QUESTION, SARANYA... 🥺</p>
+        <h2 id="rel-main-heading" class="rel-heading">Can I Ask You Something? ❤️</h2>
+
+        <div class="rel-message">
+          <p>
+            Okay, now that I've finally told you how I feel, there's just one thing I'd really
+            love to know...
+          </p>
+          <p class="rel-ask">Would you like to be in a relationship with me? 🥰❤️</p>
+          <p>
+            I know we still have so much to learn about each other, and I don't want to rush
+            anything.
+          </p>
+          <p>I just want to know what your heart feels.</p>
+        </div>
+
+        <div class="rel-actions">
+          <button id="rel-yes-btn" type="button" class="btn btn-soft-pink-primary">
+            YES, I'D LOVE TO! ❤️
+          </button>
+          <button id="rel-time-btn" type="button" class="btn btn-soft-pink">
+            I'D LIKE SOME MORE TIME 🥺
+          </button>
+          <button id="rel-no-btn" type="button" class="btn btn-soft-pink">
+            I DON'T FEEL THE SAME WAY 💗
+          </button>
+        </div>
+      </div>
+
+      <div id="relationship-outcome-view" class="rel-outcome hidden" aria-live="polite">
+        <h2 id="rel-outcome-heading" class="rel-heading hidden"></h2>
+        <p id="rel-outcome-message" class="rel-outcome-text"></p>
+        <div class="rel-outcome-actions">
+          <button id="open-message-box-btn" type="button" class="btn btn-soft-pink-primary">
+            WRITE SOMETHING TO ME 💌
+          </button>
+        </div>
+      </div>
+
+      <div id="relationship-message-view" class="rel-message-view hidden">
+        <p class="rel-eyebrow">A LITTLE MESSAGE FOR ME 💌</p>
+        <h2 class="rel-heading">Anything You'd Like To Tell Me?</h2>
+        <p class="rel-box-desc">
+          You can tell me whatever is on your mind. It could be a feeling, a thought, a
+          question, or simply something you'd like me to know. I'll be happy to read it. ❤️
+        </p>
+
+        <form id="private-message-form" class="private-msg-form" novalidate>
+          <!-- Honeypot for spam protection -->
+          <div class="hp-field" aria-hidden="true">
+            <label for="msg-hp-website">Leave empty</label>
+            <input id="msg-hp-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <label for="msg-body-input" class="sr-only">Your message</label>
+          <textarea
+            id="msg-body-input"
+            name="message"
+            rows="5"
+            maxlength="4000"
+            class="msg-textarea"
+            placeholder="I wanted to tell you..."
+          ></textarea>
+
+          <label for="msg-name-input" class="sr-only">Your name (optional)</label>
+          <input
+            id="msg-name-input"
+            name="name"
+            type="text"
+            maxlength="120"
+            class="msg-name-input"
+            placeholder="Your name (optional)"
+          />
+
+          <label class="msg-consent-box" for="msg-consent-checkbox">
+            <input id="msg-consent-checkbox" type="checkbox" />
+            <span>Your message will be shared privately with me. ❤️</span>
+          </label>
+
+          <p id="msg-form-feedback" class="msg-feedback hidden" role="alert"></p>
+
+          <div class="rel-actions">
+            <button id="send-private-msg-btn" type="submit" class="btn btn-soft-pink-primary">
+              SEND MY MESSAGE 💌
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div id="relationship-sent-view" class="rel-outcome hidden" aria-live="polite">
+        <h2 class="rel-heading">YOUR MESSAGE HAS REACHED MY HEART ❤️</h2>
+        <p class="rel-outcome-text">
+          Thank you for taking a moment to share what's on your mind, Saranya.
+          I'll read every word with a smile.
+          And remember, your honesty means a lot to me. 🥺❤️
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
