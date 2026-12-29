@@ -51,6 +51,7 @@
   const relYesBtn = document.getElementById("rel-yes-btn");
   const relTimeBtn = document.getElementById("rel-time-btn");
   const relNoBtn = document.getElementById("rel-no-btn");
+  const relDodgeMsg = document.getElementById("rel-dodge-msg");
   const openMessageBoxBtn = document.getElementById("open-message-box-btn");
   const relMessageView = document.getElementById("relationship-message-view");
   const relSentView = document.getElementById("relationship-sent-view");
@@ -337,10 +338,6 @@
 
   /* ---------- Screen 6: Confession YES / NOT YET ---------- */
   function moveNotYetNearby() {
-    if (isTouchDevice || hoverDodgeCount >= MAX_DESKTOP_DODGES) {
-      return false;
-    }
-    hoverDodgeCount += 1;
     pleadBox.classList.remove("hidden");
 
     const box = decisionPlayground.getBoundingClientRect();
@@ -353,9 +350,9 @@
     let nextLeft = 8;
     let nextTop = 8;
 
-    for (let i = 0; i < 16; i++) {
-      const candLeft = 8 + Math.random() * (maxLeft - 8);
-      const candTop = 8 + Math.random() * (maxTop - 8);
+    for (let i = 0; i < 20; i++) {
+      const candLeft = 8 + Math.random() * Math.max(1, maxLeft - 8);
+      const candTop = 8 + Math.random() * Math.max(1, maxTop - 8);
 
       const absLeft = box.left + candLeft;
       const absRight = absLeft + btnRect.width;
@@ -368,7 +365,11 @@
         absTop < yesRect.bottom + 12 &&
         absBottom > yesRect.top - 12;
 
-      if (!overlapsYes) {
+      const tooClose =
+        Math.abs(absLeft - btnRect.left) < 28 &&
+        Math.abs(absTop - btnRect.top) < 28;
+
+      if (!overlapsYes && !tooClose) {
         nextLeft = candLeft;
         nextTop = candTop;
         break;
@@ -378,17 +379,32 @@
     notYetBtn.classList.add("is-dodging");
     notYetBtn.style.left = `${nextLeft}px`;
     notYetBtn.style.top = `${nextTop}px`;
-    return true;
   }
 
-  notYetBtn.addEventListener("mouseenter", () => {
-    moveNotYetNearby();
+  ["mouseenter", "pointerenter"].forEach((evt) => {
+    notYetBtn.addEventListener(evt, () => {
+      moveNotYetNearby();
+    });
   });
 
-  notYetBtn.addEventListener("click", () => {
-    pleadBox.classList.remove("hidden");
-    gentleDeclineCard.classList.remove("hidden");
-    acceptedKeepsake.classList.add("hidden");
+  ["pointerdown", "touchstart", "click"].forEach((evt) => {
+    notYetBtn.addEventListener(
+      evt,
+      (e) => {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        moveNotYetNearby();
+      },
+      { passive: false }
+    );
+  });
+
+  notYetBtn.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      moveNotYetNearby();
+    }
   });
 
   yesBtn.addEventListener("click", () => {
@@ -399,8 +415,85 @@
     launchCelebration();
   });
 
+  let relDodgeCount = 0;
+  const REL_DODGE_MESSAGES = [
+    "Are you sure, Saranya? 🥺",
+    "Please don't click me! ❤️",
+    "Give us a little chance? 🥹",
+    "Pretty please? 💗",
+    "Waittt, think again! 😭",
+    "You almost got me! 😂"
+  ];
+
+  function resetRelNoButton() {
+    relDodgeCount = 0;
+    relNoBtn.classList.remove("btn-rel-dodging");
+    relNoBtn.style.left = "";
+    relNoBtn.style.top = "";
+    relNoBtn.style.width = "";
+    relDodgeMsg.classList.add("hidden");
+    relDodgeMsg.textContent = "";
+  }
+
+  function dodgeRelNoButton() {
+    relDodgeCount += 1;
+    const msgIdx = (relDodgeCount - 1) % REL_DODGE_MESSAGES.length;
+    relDodgeMsg.textContent = REL_DODGE_MESSAGES[msgIdx];
+    relDodgeMsg.classList.remove("hidden");
+
+    const btnRect = relNoBtn.getBoundingClientRect();
+    const yesRect = relYesBtn.getBoundingClientRect();
+    const timeRect = relTimeBtn.getBoundingClientRect();
+
+    const pad = 16;
+    const minLeft = pad;
+    const maxLeft = Math.max(pad, window.innerWidth - btnRect.width - pad);
+    const minTop = pad;
+    const maxTop = Math.max(pad, window.innerHeight - btnRect.height - pad);
+
+    let nextLeft = minLeft;
+    let nextTop = minTop;
+
+    for (let i = 0; i < 24; i++) {
+      const candLeft = minLeft + Math.random() * Math.max(1, maxLeft - minLeft);
+      const candTop = minTop + Math.random() * Math.max(1, maxTop - minTop);
+      const candRight = candLeft + btnRect.width;
+      const candBottom = candTop + btnRect.height;
+
+      const overlapsYes =
+        candLeft < yesRect.right + 14 &&
+        candRight > yesRect.left - 14 &&
+        candTop < yesRect.bottom + 14 &&
+        candBottom > yesRect.top - 14;
+
+      const overlapsTime =
+        candLeft < timeRect.right + 14 &&
+        candRight > timeRect.left - 14 &&
+        candTop < timeRect.bottom + 14 &&
+        candBottom > timeRect.top - 14;
+
+      const tooCloseToCurrent =
+        Math.abs(candLeft - btnRect.left) < 40 &&
+        Math.abs(candTop - btnRect.top) < 40;
+
+      if (!overlapsYes && !overlapsTime && !tooCloseToCurrent) {
+        nextLeft = candLeft;
+        nextTop = candTop;
+        break;
+      }
+    }
+
+    relNoBtn.style.width = `${btnRect.width}px`;
+    relNoBtn.classList.remove("btn-rel-dodging");
+    void relNoBtn.offsetWidth;
+    relNoBtn.classList.add("btn-rel-dodging");
+    relNoBtn.style.left = `${nextLeft}px`;
+    relNoBtn.style.top = `${nextTop}px`;
+  }
+
   storyStartsBtn.addEventListener("click", () => {
     yesModal.classList.add("hidden");
+    resetRelNoButton();
     relQuestionView.classList.remove("hidden");
     relOutcomeView.classList.add("hidden");
     relMessageView.classList.add("hidden");
@@ -439,12 +532,45 @@
     );
   });
 
-  relNoBtn.addEventListener("click", () => {
-    showRelationshipOutcome(
-      "NO",
-      "",
-      "Thank you for being honest with me, Saranya. ❤️\n\nI respect your feelings, and I genuinely wish you happiness.\n\nI'm glad I got the chance to tell you how I feel."
+  ["mouseenter", "pointerenter"].forEach((evt) => {
+    relNoBtn.addEventListener(evt, () => {
+      dodgeRelNoButton();
+    });
+  });
+
+  ["pointerdown", "touchstart", "click"].forEach((evt) => {
+    relNoBtn.addEventListener(
+      evt,
+      (e) => {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        dodgeRelNoButton();
+      },
+      { passive: false }
     );
+  });
+
+  relNoBtn.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      dodgeRelNoButton();
+    }
+  });
+
+  // Proximity dodge if cursor approaches relNoBtn inside the relationship modal
+  let lastProximityDodge = 0;
+  relationshipModal.addEventListener("mousemove", (e) => {
+    if (relQuestionView.classList.contains("hidden")) return;
+    const now = Date.now();
+    if (now - lastProximityDodge < 180) return;
+    const rect = relNoBtn.getBoundingClientRect();
+    const nearX = e.clientX >= rect.left - 18 && e.clientX <= rect.right + 18;
+    const nearY = e.clientY >= rect.top - 14 && e.clientY <= rect.bottom + 14;
+    if (nearX && nearY) {
+      lastProximityDodge = now;
+      dodgeRelNoButton();
+    }
   });
 
   openMessageBoxBtn.addEventListener("click", () => {

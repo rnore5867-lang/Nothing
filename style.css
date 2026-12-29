@@ -1506,6 +1506,37 @@ body {
   transform: translateY(-1px) scale(1.015);
 }
 
+.rel-dodge-msg {
+  margin: 0 0 12px;
+  min-height: 22px;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--wine-dark);
+  animation: proposalReveal 0.3s ease forwards;
+}
+
+.btn-rel-dodging {
+  position: fixed;
+  z-index: 56;
+  transition: left 0.2s cubic-bezier(0.22, 1, 0.36, 1), top 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: relDodgeBounce 0.42s ease;
+}
+
+@keyframes relDodgeBounce {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.08) translateY(-6px);
+  }
+  75% {
+    transform: scale(0.97) translateY(2px);
+  }
+  100% {
+    transform: scale(1) translateY(0);
+  }
+}
+
 .rel-outcome {
   padding: 12px 4px;
   animation: proposalReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
